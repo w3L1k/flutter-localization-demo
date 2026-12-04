@@ -1,0 +1,63 @@
+{
+  "@@locale": "en",
+  "appTitle": "Flutter localization",
+  "@appTitle": {
+    "description": "appTitle"
+  },
+  "heading": "My tasks",
+  "@heading": {
+    "description": "heading"
+  },
+  "introduction": "Change the language and explore how the same task count reads in Russian and English.",
+  "@introduction": {
+    "description": "introduction"
+  },
+  "languageLabel": "Interface language",
+  "@languageLabel": {
+    "description": "languageLabel"
+  },
+  "systemLanguage": "System",
+  "@systemLanguage": {
+    "description": "systemLanguage"
+  },
+  "activeLocale": "Active locale — {locale}",
+  "@activeLocale": {
+    "description": "activeLocale",
+    "placeholders": {
+      "locale": {
+        "type": "String",
+        "example": "ru"
+      }
+    }
+  },
+  "counterLabel": "Task count",
+  "@counterLabel": {
+    "description": "counterLabel"
+  },
+  "taskCount": "{count, plural, one{{count} task} other{{count} tasks}}",
+  "@taskCount": {
+    "description": "Number of tasks using locale plural rules.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "addTask": "Add a task",
+  "@addTask": {
+    "description": "addTask"
+  },
+  "longTextLabel": "Long translation",
+  "@longTextLabel": {
+    "description": "longTextLabel"
+  },
+  "longText": "Prepare the Flutter localization report, check the plural forms and rehearse the demo before the presentation.",
+  "@longText": {
+    "description": "Long text used to verify wrapping on narrow screens."
+  },
+  "sessionHint": "Language and count are kept for this session. Reloading resets the demo.",
+  "@sessionHint": {
+    "description": "sessionHint"
+  }
+}
