@@ -1,32 +1,172 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Локализация в Flutter-приложениях — Германов Артём</title><style>*{box-sizing:border-box}body{margin:0;background:#131f22;color:#142e31;font-family:Arial,Helvetica,sans-serif}#stage{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform-origin:center}.slide{display:none;width:1280px;height:720px;padding:62px 70px;background:#f5f6ef;position:relative;overflow:hidden}.slide.active{display:block}h1{font-size:57px;line-height:1.13;letter-spacing:-2px;margin:32px 0}h2{font-size:42px;line-height:1.15;letter-spacing:-1px;margin:0 0 32px}h3{font-size:26px;margin:0 0 22px}p,li{font-size:25px;line-height:1.45}p{margin:16px 0}li{margin:0 0 18px}ul,ol{padding-left:28px;margin-top:12px}.subtitle{font-size:20px;color:#516466;margin:-18px 0 28px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:50px}.columns>div{min-width:0}pre{background:#173b3d;color:#eef8ec;padding:24px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 18px;font:21px/1.5 Arial,Helvetica,sans-serif}code{font:inherit}.takeaway{font-size:24px;border-top:2px solid #aac6b9;padding-top:20px;margin-top:30px;color:#176b58}.strategies{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;margin-top:65px}.strategies>div{border-top:4px solid #176b58;padding-top:25px}.strategies p{font-size:25px}.muted{color:#607173}.accent{color:#176b58}.cover{padding:70px;align-items:center;gap:30px}.cover.active{display:grid;grid-template-columns:1.5fr 1fr}.cover-art{height:570px;background:#176b58;display:flex;flex-direction:column;justify-content:center;gap:35px;padding:35px;color:#eff8df;font-size:43px}.cover-art span:nth-child(2){color:#bce5ef}.eyebrow{font-size:20px;color:#176b58}.author{font-size:25px;margin-top:45px}.date{font-size:21px;color:#607173}.screens{display:flex;justify-content:center;gap:55px;height:425px}.screens figure{margin:0;text-align:center}.screens img{height:385px;max-width:480px;object-fit:contain;object-position:top;border:1px solid #c0d0c3}.screens figcaption{font-size:20px;margin-top:12px}.demo-path{font-size:23px;margin-top:30px;color:#176b58}table{width:100%;border-collapse:collapse;font-size:24px}th,td{text-align:left;padding:16px 8px;border-bottom:1px solid #b8cbc1}th{font-size:20px;color:#476664}.sources{display:flex;flex-direction:column;gap:22px}.sources a{font-size:22px;color:#176b58;line-height:1.3}.slide::after{content:attr(data-page);position:absolute;bottom:22px;right:35px;color:#607173;font-size:16px}.cover::after{display:none}nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;color:#fff;font-size:14px;z-index:5}button{border:1px solid #536a6c;border-radius:4px;padding:7px 12px;background:#203d40;color:#fff;font-size:14px;cursor:pointer}button:focus-visible{outline:2px solid #8cdfc2}#count{min-width:55px;text-align:center}@media print{@page{size:1280px 720px;margin:0}body{background:white}#stage{position:static;transform:none!important;width:auto;height:auto}.slide,.cover.active{display:block!important;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cover{display:grid!important}nav{display:none}}</style></head><body><main id="stage"><section class="slide cover"><div><p class="eyebrow">НИС Flutter</p><h1>Локализация<br>в Flutter-приложениях</h1><p class="author">Германов Артём Дмитриевич</p><p class="date">5 декабря 2026</p></div><div class="cover-art"><span lang="ru">1 задача</span><span lang="en">2 tasks</span><span lang="ru">5 задач</span></div></section><section class="slide"><h2>Что нужно адаптировать</h2><div class="columns"><div><h3>Интернационализация · i18n</h3><p>Подготовка приложения к разным языкам и регионам</p><ul><li>Строки отделены от виджетов</li><li>Параметры и формы числа описаны в сообщениях</li><li>Вёрстка учитывает длину перевода</li></ul></div><div><h3>Локализация · l10n</h3><p>Адаптация для конкретной локали</p><ul><li>Русский и английский переводы</li><li>«1 задача», «2 задачи», «5 задач»</li><li>При необходимости даты, числа и направление письма</li></ul></div></div><p class="takeaway">Задача демо — переключать язык и корректно показывать количество задач</p></section><section class="slide"><h2>Как хранить переводы</h2><div class="strategies"><div><h3>Свой делегат</h3><p>Словари и загрузка ресурсов под управлением приложения</p><p class="muted">Правила и проверки нужно поддерживать самостоятельно</p></div><div><h3>ARB и gen-l10n</h3><p>Штатный генератор Flutter создаёт типизированный Dart API</p><p class="accent">Этот подход использован в демо</p></div><div><h3>Сервис переводов</h3><p>Команда переводчиков редактирует ресурсы вне кода</p><p class="muted">Экспорт ARB можно включить в сборку проекта</p></div></div></section><section class="slide"><h2>Базовая настройка Flutter</h2><div class="columns"><div><pre><code>dependencies:
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Локализация в Flutter-приложениях — Германов Артём</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+<section class="slide cover">
+<div>
+<p class="eyebrow">НИС Flutter</p>
+<h1>Локализация<br>в Flutter-приложениях</h1>
+<p class="author">Германов Артём Дмитриевич</p>
+<p class="date">5 декабря 2026</p>
+</div>
+<div class="cover-art">
+<span lang="ru">1 задача</span>
+<span lang="en">2 tasks</span>
+<span lang="ru">5 задач</span>
+</div>
+</section>
+<section class="slide">
+<h2>Что нужно адаптировать</h2>
+<div class="columns">
+<div>
+<h3>Интернационализация · i18n</h3>
+<p>Подготовка приложения к разным языкам и регионам</p>
+<ul>
+<li>Строки отделены от виджетов</li>
+<li>Параметры и формы числа описаны в сообщениях</li>
+<li>Вёрстка учитывает длину перевода</li>
+</ul>
+</div>
+<div>
+<h3>Локализация · l10n</h3>
+<p>Адаптация для конкретной локали</p>
+<ul>
+<li>Русский и английский переводы</li>
+<li>«1 задача», «2 задачи», «5 задач»</li>
+<li>При необходимости даты, числа и направление письма</li>
+</ul>
+</div>
+</div>
+<p class="takeaway">Задача демо — переключать язык и корректно показывать количество задач</p>
+</section>
+<section class="slide">
+<h2>Как хранить переводы</h2>
+<div class="strategies">
+<div>
+<h3>Свой делегат</h3>
+<p>Словари и загрузка ресурсов под управлением приложения</p>
+<p class="muted">Правила и проверки нужно поддерживать самостоятельно</p>
+</div>
+<div>
+<h3>ARB и gen-l10n</h3>
+<p>Штатный генератор Flutter создаёт типизированный Dart API</p>
+<p class="accent">Этот подход использован в демо</p>
+</div>
+<div>
+<h3>Сервис переводов</h3>
+<p>Команда переводчиков редактирует ресурсы вне кода</p>
+<p class="muted">Экспорт ARB можно включить в сборку проекта</p>
+</div>
+</div>
+</section>
+<section class="slide">
+<h2>Базовая настройка Flutter</h2>
+<div class="columns">
+<div><pre><code>dependencies:
   flutter_localizations:
     sdk: flutter
   intl: any
 flutter:
-  generate: true</code></pre></div><div><ol><li>Добавить зависимости и включить генерацию</li><li>Создать ARB с одинаковыми ключами</li><li>Выполнить <code>flutter gen-l10n</code></li><li>Подключить локали и делегаты к MaterialApp</li></ol></div></div><p class="takeaway">Демо рассчитано на Flutter 3.47.8 и Dart 3.13.7</p></section><section class="slide"><h2>Переводы в нашем проекте</h2><p class="subtitle">Примеры из lib/main.dart и lib/l10n</p><div class="columns"><div><pre><code>lib/l10n/
+  generate: true</code></pre></div>
+<div>
+<ol>
+<li>Добавить зависимости и включить генерацию</li>
+<li>Создать ARB с одинаковыми ключами</li>
+<li>Выполнить <code>flutter gen-l10n</code>
+</li>
+<li>Подключить локали и делегаты к MaterialApp</li>
+</ol>
+</div>
+</div>
+<p class="takeaway">Демо рассчитано на Flutter 3.47.8 и Dart 3.13.7</p>
+</section>
+<section class="slide">
+<h2>Переводы в нашем проекте</h2>
+<p class="subtitle">Примеры из lib/main.dart и lib/l10n</p>
+<div class="columns">
+<div><pre><code>lib/l10n/
   app_en.arb
   app_ru.arb
   generated/
     app_localizations.dart
     app_localizations_en.dart
-    app_localizations_ru.dart</code></pre></div><div><pre><code>final l10n = AppLocalizations.of(context);
+    app_localizations_ru.dart</code></pre></div>
+<div><pre><code>final l10n = AppLocalizations.of(context);
 
 Text(l10n.heading)
 
-Text(l10n.taskCount(_count))</code></pre></div></div><p class="takeaway">ARB хранит сообщения, gen-l10n создаёт свойства и методы для виджетов</p></section><section class="slide"><h2>Как приложение выбирает язык</h2><p class="subtitle">lib/main.dart · количество хранится отдельно в состоянии TaskPage</p><div class="columns"><div><pre><code>MaterialApp(
+Text(l10n.taskCount(_count))</code></pre></div>
+</div>
+<p class="takeaway">ARB хранит сообщения, gen-l10n создаёт свойства и методы для виджетов</p>
+</section>
+<section class="slide">
+<h2>Как приложение выбирает язык</h2>
+<p class="subtitle">lib/main.dart · количество хранится отдельно в состоянии TaskPage</p>
+<div class="columns">
+<div><pre><code>MaterialApp(
   locale: _locale,
   supportedLocales:
     AppLocalizations.supportedLocales,
   localizationsDelegates:
     AppLocalizations.localizationsDelegates,
   // ...
-)</code></pre></div><div><h3>Состояние корневого виджета</h3><pre><code>_locale = language == &#x27;system&#x27;
+)</code></pre></div>
+<div>
+<h3>Состояние корневого виджета</h3><pre><code>_locale = language == &#x27;system&#x27;
     ? null
-    : Locale(language);</code></pre><p>Конкретная Locale задаёт язык вручную. Null включает предпочтения системы.</p><p>Без совпадения выбирается первый поддерживаемый язык. В нашем списке это en.</p></div></div></section><section class="slide"><h2>Множественное число через ICU</h2><p class="subtitle">Сообщение taskCount из app_ru.arb · переносы добавлены для чтения</p><div class="columns"><div><pre><code>&quot;taskCount&quot;: &quot;{count, plural,
+    : Locale(language);</code></pre><p>Конкретная Locale задаёт язык вручную. Null включает предпочтения системы.</p>
+<p>Без совпадения выбирается первый поддерживаемый язык. В нашем списке это en.</p>
+</div>
+</div>
+</section>
+<section class="slide">
+<h2>Множественное число через ICU</h2>
+<p class="subtitle">Сообщение taskCount из app_ru.arb · переносы добавлены для чтения</p>
+<div class="columns">
+<div><pre><code>&quot;taskCount&quot;: &quot;{count, plural,
   one{{count} задача}
   few{{count} задачи}
   many{{count} задач}
-  other{{count} задачи}}&quot;</code></pre></div><div><table><thead><tr><th>Категория</th><th>Русский результат</th></tr></thead><tbody><tr><td>one</td><td>1 задача, 21 задача</td></tr><tr><td>few</td><td>2 задачи, 22 задачи</td></tr><tr><td>many</td><td>5 задач, 11 задач</td></tr></tbody></table><p>Параметр count имеет тип int. Ветка other обязательна в ICU.</p></div></div><p class="takeaway">Правила локали выбирают форму. Для английского заданы one и other.</p></section><section class="slide"><h2>Длинный перевод и узкий экран</h2><p class="subtitle">Фрагменты lib/main.dart · test/localization_test.dart</p><div class="columns"><div><pre><code>SingleChildScrollView(
+  other{{count} задачи}}&quot;</code></pre></div>
+<div>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Русский результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one</td>
+<td>1 задача, 21 задача</td>
+</tr>
+<tr>
+<td>few</td>
+<td>2 задачи, 22 задачи</td>
+</tr>
+<tr>
+<td>many</td>
+<td>5 задач, 11 задач</td>
+</tr>
+</tbody>
+</table>
+<p>Параметр count имеет тип int. Ветка other обязательна в ICU.</p>
+</div>
+</div>
+<p class="takeaway">Правила локали выбирают форму. Для английского заданы one и other.</p>
+</section>
+<section class="slide">
+<h2>Длинный перевод и узкий экран</h2>
+<p class="subtitle">Фрагменты lib/main.dart · test/localization_test.dart</p>
+<div class="columns">
+<div><pre><code>SingleChildScrollView(
   child: ...
 )
 
@@ -36,4 +176,69 @@ Wrap(
   children: [...],
 )
 
-Text(l10n.longText)</code></pre></div><div><h3>Что проверяем</h3><ul><li>Текст переносится целиком</li><li>Кнопки занимают несколько строк</li><li>Экран прокручивается</li><li>Ширина 320 px и масштаб текста 1,5</li></ul><p>Оба языка проходят проверку в widget-тесте.</p></div></div></section><section class="slide"><h2>Результат демо</h2><p class="subtitle">Реальные снимки web-сборки · число сохраняется при переключении</p><div class="screens"><figure><img src="assets/demo-ru.png" alt="Работающее демо на русском, 21 задача"><figcaption>Русский · 21 задача</figcaption></figure><figure><img src="assets/demo-en.png" alt="То же демо на английском, 21 tasks"><figcaption>English · 21 tasks</figcaption></figure></div><p class="demo-path">Показать 1, 2, 5, 11, 21 · сменить язык · добавить задачу · сузить окно</p></section><section class="slide"><h2>Выводы и источники</h2><div class="columns"><div><h3>Что получилось</h3><ul><li>Переводы хранятся в ARB</li><li>Генератор даёт типизированный API</li><li>Локаль определяет формы числа</li><li>Длинные строки доступны на узком экране</li></ul><p>4 теста, статический анализ и web-сборка прошли проверку.</p></div><div><h3>Материалы</h3><div class="sources"><a href="https://docs.flutter.dev/ui/internationalization">Flutter · Internationalizing Flutter apps</a><a href="https://docs.flutter.dev/release/breaking-changes/flutter-generate-i10n-source">Flutter · Генерация в исходники</a><a href="https://api.flutter.dev/flutter/widgets/basicLocaleListResolution.html">Flutter API · Выбор локали</a><a href="https://www.unicode.org/cldr/charts/49/supplemental/language_plural_rules.html">Unicode CLDR · Правила числа</a><a href="https://github.com/w3L1k/flutter-localization-demo">github.com/w3L1k/flutter-localization-demo</a></div></div></div></section></main><nav aria-label="Управление презентацией"><button id="prev" aria-label="Предыдущий слайд">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Следующий слайд">→</button><button id="full">Полный экран</button><button id="print">Печать</button></nav><script>const slides=[...document.querySelectorAll('.slide')];let current=Math.max(0,Math.min(slides.length-1,Number(location.hash.slice(1)||1)-1));const stage=document.getElementById('stage');function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('count').textContent=`${current+1} / ${slides.length}`;history.replaceState(null,'','#'+(current+1));}function resize(){stage.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1280,(innerHeight-65)/720)})`;}document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current+1);document.getElementById('print').onclick=()=>print();async function fullscreen(){if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}document.getElementById('full').onclick=fullscreen;addEventListener('keydown',e=>{if(e.target.closest('button,a'))return;if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();show(current+1);}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(current-1);}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);if(e.key.toLowerCase()==='f')fullscreen();});addEventListener('resize',resize);slides.forEach((s,i)=>s.dataset.page=`${i+1} / ${slides.length}`);show(current);resize();</script></body></html>
+Text(l10n.longText)</code></pre></div>
+<div>
+<h3>Что проверяем</h3>
+<ul>
+<li>Текст переносится целиком</li>
+<li>Кнопки занимают несколько строк</li>
+<li>Экран прокручивается</li>
+<li>Ширина 320 px и масштаб текста 1,5</li>
+</ul>
+<p>Оба языка проходят проверку в widget-тесте.</p>
+</div>
+</div>
+</section>
+<section class="slide">
+<h2>Результат демо</h2>
+<p class="subtitle">Реальные снимки web-сборки · число сохраняется при переключении</p>
+<div class="screens">
+<figure>
+<img src="assets/demo-ru.png" alt="Работающее демо на русском, 21 задача">
+<figcaption>Русский · 21 задача</figcaption>
+</figure>
+<figure>
+<img src="assets/demo-en.png" alt="То же демо на английском, 21 tasks">
+<figcaption>English · 21 tasks</figcaption>
+</figure>
+</div>
+<p class="demo-path">Показать 1, 2, 5, 11, 21 · сменить язык · добавить задачу · сузить окно</p>
+</section>
+<section class="slide">
+<h2>Выводы и источники</h2>
+<div class="columns">
+<div>
+<h3>Что получилось</h3>
+<ul>
+<li>Переводы хранятся в ARB</li>
+<li>Генератор даёт типизированный API</li>
+<li>Локаль определяет формы числа</li>
+<li>Длинные строки доступны на узком экране</li>
+</ul>
+<p>4 теста, статический анализ и web-сборка прошли проверку.</p>
+</div>
+<div>
+<h3>Материалы</h3>
+<div class="sources">
+<a href="https://docs.flutter.dev/ui/internationalization">Flutter · Internationalizing Flutter apps</a>
+<a href="https://docs.flutter.dev/release/breaking-changes/flutter-generate-i10n-source">Flutter · Генерация в исходники</a>
+<a href="https://api.flutter.dev/flutter/widgets/basicLocaleListResolution.html">Flutter API · Выбор локали</a>
+<a href="https://www.unicode.org/cldr/charts/49/supplemental/language_plural_rules.html">Unicode CLDR · Правила числа</a>
+<a href="https://github.com/w3L1k/flutter-localization-demo">github.com/w3L1k/flutter-localization-demo</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav aria-label="Управление презентацией">
+<button id="prev" aria-label="Предыдущий слайд">←</button>
+<span id="count" aria-live="polite">
+</span>
+<button id="next" aria-label="Следующий слайд">→</button>
+<button id="full">Полный экран</button>
+<button id="print">Печать</button>
+</nav>
+<script src="presentation.js">
+</script>
+</body>
+</html>
